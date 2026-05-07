@@ -1,0 +1,47 @@
+{{define "title"}}Everyday Tools{{end}}
+{{define "top_title"}}Everyday Tools{{end}}
+{{define "content"}}
+<div style="text-align:center;padding:3rem 0">
+    <h1 style="font-size:2.4rem;font-weight:700;background:linear-gradient(135deg,#e2e8f0,#94a3b8);-webkit-background-clip:text;-webkit-text-fill-color:transparent">Everyday Tools</h1>
+    <p style="color:var(--text-secondary);font-size:1.1rem">48 tools — PDF, image, text, QR, and more — all in one place.</p>
+</div>
+{{range .Categories}}
+<div style="margin-bottom:2.5rem">
+    <div style="font-size:.78rem;font-weight:700;color:var(--text-tertiary);text-transform:uppercase;letter-spacing:.06em;margin-bottom:1rem"><i class="bi {{.Icon}}" style="color:var(--brand)"></i> {{.Name}}</div>
+    <div class="home-grid">
+        {{if eq .ID "convert"}}
+        <a href="/convert/to-pdf" class="tool-card"><div class="card-icon"><i class="bi bi-file-pdf-fill"></i></div><div class="card-body"><h3>Files to PDF</h3><p>Convert images and documents to PDF</p></div></a>
+        <a href="/convert/pdf-to-word" class="tool-card"><div class="card-icon"><i class="bi bi-file-word-fill"></i></div><div class="card-body"><h3>PDF to Word</h3><p>Convert PDF to Word document</p></div></a>
+        <a href="/convert/pdf-to-images" class="tool-card"><div class="card-icon"><i class="bi bi-file-image-fill"></i></div><div class="card-body"><h3>PDF to Images</h3><p>Convert PDF pages to images</p></div></a>
+        <a href="/convert/pdf-to-text" class="tool-card"><div class="card-icon"><i class="bi bi-file-text-fill"></i></div><div class="card-body"><h3>PDF to Text</h3><p>Extract text from PDF</p></div></a>
+        <a href="/convert/html-to-pdf" class="tool-card"><div class="card-icon"><i class="bi bi-filetype-html"></i></div><div class="card-body"><h3>HTML to PDF</h3><p>Convert HTML content to PDF</p></div></a>
+        {{else if eq .ID "pdf"}}
+        <a href="/pdf/merge" class="tool-card"><div class="card-icon"><i class="bi bi-union"></i></div><div class="card-body"><h3>Merge PDFs</h3><p>Combine PDFs into one</p></div></a>
+        <a href="/pdf/split" class="tool-card"><div class="card-icon"><i class="bi bi-scissors"></i></div><div class="card-body"><h3>Split PDF</h3><p>Split into pages</p></div></a>
+        <a href="/pdf/compress" class="tool-card"><div class="card-icon"><i class="bi bi-file-zip-fill"></i></div><div class="card-body"><h3>Compress PDF</h3><p>Reduce file size</p></div></a>
+        <a href="/pdf/rotate" class="tool-card"><div class="card-icon"><i class="bi bi-arrow-clockwise"></i></div><div class="card-body"><h3>Rotate PDF</h3><p>Rotate PDF pages</p></div></a>
+        <a href="/pdf/protect" class="tool-card"><div class="card-icon"><i class="bi bi-lock-fill"></i></div><div class="card-body"><h3>Protect PDF</h3><p>Add password</p></div></a>
+        <a href="/pdf/unlock" class="tool-card"><div class="card-icon"><i class="bi bi-unlock-fill"></i></div><div class="card-body"><h3>Unlock PDF</h3><p>Remove password</p></div></a>
+        {{else if eq .ID "image"}}
+        <a href="/image/resize" class="tool-card"><div class="card-icon"><i class="bi bi-arrows-angle-expand"></i></div><div class="card-body"><h3>Resize</h3><p>Resize image dimensions</p></div></a>
+        <a href="/image/compress" class="tool-card"><div class="card-icon"><i class="bi bi-file-zip-fill"></i></div><div class="card-body"><h3>Compress</h3><p>Reduce file size</p></div></a>
+        <a href="/image/convert" class="tool-card"><div class="card-icon"><i class="bi bi-arrow-left-right"></i></div><div class="card-body"><h3>Convert</h3><p>Convert format</p></div></a>
+        <a href="/image/crop" class="tool-card"><div class="card-icon"><i class="bi bi-crop"></i></div><div class="card-body"><h3>Crop</h3><p>Crop images</p></div></a>
+        <a href="/image/rotate" class="tool-card"><div class="card-icon"><i class="bi bi-arrow-repeat"></i></div><div class="card-body"><h3>Rotate</h3><p>Rotate or flip</p></div></a>
+        <a href="/image/watermark" class="tool-card"><div class="card-icon"><i class="bi bi-water"></i></div><div class="card-body"><h3>Watermark</h3><p>Add text watermark</p></div></a>
+        <a href="/image/favicon" class="tool-card"><div class="card-icon"><i class="bi bi-app-indicator"></i></div><div class="card-body"><h3>Favicon</h3><p>Create .ico</p></div></a>
+        <a href="/image/exif" class="tool-card"><div class="card-icon"><i class="bi bi-info-circle-fill"></i></div><div class="card-body"><h3>EXIF Viewer</h3><p>View metadata</p></div></a>
+        {{else if eq .ID "text"}}
+        <a href="/text/json-formatter" class="tool-card"><div class="card-icon"><i class="bi bi-braces"></i></div><div class="card-body"><h3>JSON Formatter</h3><p>Format & validate</p></div></a>
+        <a href="/text/csv-json" class="tool-card"><div class="card-icon"><i class="bi bi-table"></i></div><div class="card-body"><h3>CSV / JSON</h3><p>Convert formats</p></div></a>
+        <a href="/text/base64" class="tool-card"><div class="card-icon"><i class="bi bi-hash"></i></div><div class="card-body"><h3>Base64</h3><p>Encode & decode</p></div></a>
+        <a href="/text/url-encode" class="tool-card"><div class="card-icon"><i class="bi bi-link-45deg"></i></div><div class="card-body"><h3>URL Encode</h3><p>Encode URLs</p></div></a>
+        <a href="/text/word-counter" class="tool-card"><div class="card-icon"><i class="bi bi-type"></i></div><div class="card-body"><h3>Word Counter</h3><p>Count words</p></div></a>
+        <a href="/text/markdown" class="tool-card"><div class="card-icon"><i class="bi bi-markdown-fill"></i></div><div class="card-body"><h3>Markdown</h3><p>Preview HTML</p></div></a>
+        {{else}}
+        <p style="color:var(--text-tertiary);padding:1rem">+ more tools</p>
+        {{end}}
+    </div>
+</div>
+{{end}}
+{{end}}

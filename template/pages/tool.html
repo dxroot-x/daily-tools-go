@@ -1,0 +1,28 @@
+{{define "title"}}{{.Title}} — EveryTools{{end}}
+{{define "top_title"}}{{.Title}}{{end}}
+{{define "content"}}
+<div class="tool-page">
+    <div class="tool-header"><h1>{{.Title}}</h1><p>{{.Description}}</p></div>
+    {{if .TextInput}}
+    <form hx-post="{{.Endpoint}}" hx-target="#result-area" hx-swap="innerHTML">
+        <div class="form-group"><label>{{.TextLabel}}</label><textarea name="text" rows="8" placeholder="{{.Placeholder}}"></textarea></div>
+        <button type="submit" class="btn btn-primary">Process</button>
+    </form>
+    {{else if .QRGenerate}}
+    <form hx-post="/qr/generate" hx-target="#qr-result" hx-swap="innerHTML">
+        <div class="form-group"><label>Text or URL</label><input type="text" name="text" placeholder="https://example.com"></div>
+        <button type="submit" class="btn btn-primary">Generate QR</button>
+    </form>
+    <div id="qr-result" style="margin-top:1rem"></div>
+    {{else}}
+    <form hx-post="{{.Endpoint}}" hx-encoding="multipart/form-data" hx-target="#result-area" hx-swap="innerHTML">
+        <div class="upload-zone">
+            <input type="file" name="files" accept="{{.Accept}}" {{if .Multiple}}multiple{{end}}>
+            <div class="upload-prompt"><i class="bi bi-cloud-arrow-up"></i><p>Drag & drop {{if .Multiple}}files{{else}}file{{end}} here</p><span>or click to browse</span>{{if .Accept}}<small>Accepted: {{.Accept}}</small>{{end}}</div>
+        </div>
+        <button type="submit" class="btn btn-primary">Process</button>
+    </form>
+    {{end}}
+    <div id="result-area"></div>
+</div>
+{{end}}
