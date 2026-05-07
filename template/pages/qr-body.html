@@ -1,0 +1,6 @@
+{{define "qr-body"}}
+<div class="tool-page"><div class="tool-header"><h1>{{.Title}}</h1><p>{{.Description}}</p></div>
+<form hx-post="/qr/generate" hx-target="#qr-result" hx-swap="innerHTML">
+<div class="form-group"><label>Text or URL</label><input type="text" name="text" placeholder="https://example.com"></div>
+<button type="submit" class="btn btn-primary">Generate QR</button></form><div id="qr-result" style="margin-top:1rem"></div></div>
+{{end}}

@@ -1,0 +1,6 @@
+{{define "html-input-body"}}
+<div class="tool-page"><div class="tool-header"><h1>{{.Title}}</h1><p>{{.Description}}</p></div>
+<form hx-post="/convert/html-to-pdf" hx-target="#result-area" hx-swap="innerHTML">
+<div class="form-group"><label>HTML Content</label><textarea name="text" rows="8" placeholder="<h1>Hello</h1>"></textarea></div>
+<button type="submit" class="btn btn-primary">Convert to PDF</button></form><div id="result-area"></div></div>
+{{end}}

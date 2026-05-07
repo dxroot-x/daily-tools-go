@@ -1,0 +1,6 @@
+{{define "tool-body"}}
+<div class="tool-page"><div class="tool-header"><h1>{{.Title}}</h1><p>{{.Description}}</p></div>
+<form hx-post="{{.Endpoint}}" hx-encoding="multipart/form-data" hx-target="#result-area" hx-swap="innerHTML">
+<div class="upload-zone"><input type="file" name="files" accept="{{.Accept}}" {{if .Multiple}}multiple{{end}}><div class="upload-prompt"><i class="bi bi-cloud-arrow-up"></i><p>Drag & drop {{if .Multiple}}files{{else}}file{{end}} here</p><span>or click to browse</span>{{if .Accept}}<small>Accepted: {{.Accept}}</small>{{end}}</div></div>
+<button type="submit" class="btn btn-primary">Process</button></form><div id="result-area"></div></div>
+{{end}}
